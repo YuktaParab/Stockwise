@@ -1,0 +1,20 @@
+# Java and Maven
+Backend/target/
+*.class
+
+# Node and Vite
+Frontend/node_modules/
+Frontend/dist/
+
+# Python
+DemandForecasting/.venv/
+DemandForecasting/__pycache__/
+DemandForecasting/*.py[cod]
+
+# Local environment files
+.env
+.env.*
+!.env.example
+Backend/.env
+Frontend/.env.local
+Frontend/.env.*.local

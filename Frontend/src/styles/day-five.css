@@ -1,0 +1,295 @@
+.dayfive-content {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: 39px 42px 32px;
+}
+
+.dayfive-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.dayfive-heading h1 {
+  margin: 0;
+  color: #18251f;
+  font-family: Manrope, 'Segoe UI', sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+}
+
+.dayfive-form,
+.dayfive-modal {
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(23 36 31 / 10%);
+}
+
+.dayfive-form {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.dayfive-form h2 {
+  margin: 0 0 16px;
+  color: #28372f;
+  font: 700 15px Manrope, 'Segoe UI', sans-serif;
+}
+
+.dayfive-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dayfive-form-wide {
+  grid-column: 1 / -1;
+}
+
+.dayfive-actions,
+.dayfive-status-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.dayfive-state {
+  display: flex;
+  min-height: 130px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #78827d;
+  font-size: 12px;
+}
+
+.dayfive-state--error {
+  color: #984b3c;
+}
+
+.dayfive-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.dayfive-status--active,
+.dayfive-status--delivered,
+.dayfive-status--confirmed {
+  background: #eaf5ee;
+  color: #276843;
+}
+
+.dayfive-status--inactive,
+.dayfive-status--cancelled {
+  background: #f5ecea;
+  color: #984b3c;
+}
+
+.dayfive-status--pending {
+  background: #fff4dc;
+  color: #8d681b;
+}
+
+.dayfive-status--shipped {
+  background: #eaf0f8;
+  color: #3d5d83;
+}
+
+.dayfive-row-actions {
+  white-space: nowrap;
+}
+
+.dayfive-text-button {
+  padding: 5px 7px;
+  border: 0;
+  background: transparent;
+  color: #397558;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dayfive-text-button:hover {
+  text-decoration: underline;
+}
+
+.dayfive-text-button--danger,
+.dayfive-cancel-button {
+  color: #a44c40;
+}
+
+.dayfive-filters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dayfive-select select,
+.product-field select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e5eae6;
+  border-radius: 6px;
+  background: #fff;
+  color: #28372f;
+  font: inherit;
+  font-size: 11px;
+}
+
+.modal-backdrop {
+  z-index: 5;
+}
+
+.dayfive-modal {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 22px;
+}
+
+.dayfive-details {
+  width: min(800px, 100%);
+}
+
+.dayfive-modal .product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dayfive-order-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dayfive-lines-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #35423b;
+  font-size: 11px;
+}
+
+.dayfive-order-line {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 100px auto auto;
+  align-items: end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #edf0ed;
+  border-radius: 7px;
+}
+
+.dayfive-order-line .product-field small,
+.dayfive-total-preview small {
+  display: block;
+  margin-top: 5px;
+  color: #87918b;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.dayfive-line-total {
+  padding-bottom: 10px;
+  color: #35423b;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dayfive-total-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px;
+  border-radius: 7px;
+  background: #f3f8f4;
+  color: #35423b;
+  font-size: 12px;
+}
+
+.dayfive-total-preview strong {
+  color: #176b50;
+  font-size: 16px;
+}
+
+.dayfive-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 16px 0;
+}
+
+.dayfive-detail-grid > div > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #87918b;
+  font-size: 10px;
+}
+
+.dayfive-detail-grid strong {
+  color: #35423b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dayfive-details .products-table-wrap {
+  margin-top: 14px;
+}
+
+.dayfive-details tfoot th {
+  padding: 12px;
+  color: #28372f;
+  text-align: right;
+}
+
+.dayfive-details tfoot th:last-child {
+  color: #176b50;
+}
+
+.dayfive-notes {
+  color: #647169;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .dayfive-content {
+    padding: 26px 18px;
+  }
+
+  .dayfive-form-grid,
+  .dayfive-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dayfive-form-wide {
+    grid-column: auto;
+  }
+
+  .dayfive-order-line {
+    grid-template-columns: minmax(130px, 1fr) 85px;
+  }
+
+  .dayfive-line-total {
+    padding: 0;
+  }
+
+  .dayfive-filters,
+  .dayfive-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
