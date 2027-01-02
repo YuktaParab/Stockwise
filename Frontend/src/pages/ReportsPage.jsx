@@ -26,7 +26,7 @@ import '../styles/day-five.css';
 import '../styles/inventory.css';
 import '../styles/reports-settings.css';
 
-const ORDER_COLORS = ['#d3a34c', '#5682a6', '#8e75a9', '#4b9b6b', '#c66b55'];
+const ORDER_COLORS = ['#d8b4fe', '#a78bfa', '#c084fc', '#e879f9', '#8b5cf6'];
 
 function formatCurrency(value) {
   return Number(value || 0).toLocaleString('en-IN', {
@@ -251,7 +251,7 @@ function ReportsPage() {
                           <XAxis dataKey="productName" angle={-25} textAnchor="end" interval={0} height={65} />
                           <YAxis tickFormatter={(value) => `₹${value}`} />
                           <Tooltip formatter={(value, _name, item) => [formatCurrency(value), `${item.payload.currentStock} units · ${formatCurrency(item.payload.unitPrice)} each`]} />
-                          <Bar dataKey="stockValue" name="Stock value" fill="#438360" radius={[4, 4, 0, 0]} />
+                          <Bar dataKey="stockValue" name="Stock value" fill="#c084fc" radius={[4, 4, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
@@ -282,7 +282,7 @@ function ReportsPage() {
                         <XAxis dataKey="periodStart" tickFormatter={(value) => formatDateDisplay(value, preferences.dateDisplayFormat)} />
                         <YAxis tickFormatter={(value) => `₹${value}`} />
                         <Tooltip labelFormatter={(value) => formatDateDisplay(value, preferences.dateDisplayFormat)} formatter={(value) => formatCurrency(value)} />
-                        <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#176b50" strokeWidth={3} dot={{ r: 3 }} />
+                        <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#e879f9" strokeWidth={3} dot={{ r: 3 }} />
                       </LineChart>
                     </ResponsiveContainer> : <EmptyReport>No non-cancelled revenue in this date range.</EmptyReport>}
                   </div>
@@ -321,8 +321,8 @@ function ReportsPage() {
                       <YAxis />
                       <Tooltip labelFormatter={(value) => formatDateDisplay(value, preferences.dateDisplayFormat)} />
                       <Legend />
-                      <Bar dataKey="stockIn" name="Stock in" fill="#4b9b6b" radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="stockOut" name="Stock out" fill="#c66b55" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="stockIn" name="Stock in" fill="#e879f9" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="stockOut" name="Stock out" fill="#a78bfa" radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer> : <EmptyReport />}
                 </div>
@@ -345,8 +345,8 @@ function ReportsPage() {
                           <YAxis />
                           <Tooltip />
                           <Legend />
-                          <Bar dataKey="currentStock" name="Current stock" fill="#c66b55" />
-                          <Bar dataKey="minimumStockLevel" name="Minimum level" fill="#9ba9a0" />
+                          <Bar dataKey="currentStock" name="Current stock" fill="#e879f9" />
+                          <Bar dataKey="minimumStockLevel" name="Minimum level" fill="#8b5cf6" />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>

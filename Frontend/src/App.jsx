@@ -10,6 +10,7 @@ import SuppliersPage from './pages/SuppliersPage.jsx';
 import OrdersPage from './pages/OrdersPage.jsx';
 import StockIntelligencePage from './pages/StockIntelligencePage.jsx';
 import DemandForecastPage from './pages/DemandForecastPage.jsx';
+import LandingPage from './pages/LandingPage.jsx';
 
 const ReportsPage = lazy(() => import('./pages/ReportsPage.jsx'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage.jsx'));
@@ -59,8 +60,8 @@ function AppRoutes() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
           </Route>
+          <Route path="/" element={<LandingPage />} />
           <Route element={<ProtectedRoutes />}>
-            <Route path="/" element={<Dashboard />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/inventory" element={<InventoryPage />} />

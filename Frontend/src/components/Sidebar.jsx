@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import { useState } from 'react';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const navigationItems = [
@@ -68,10 +69,11 @@ const iconPaths = {
 
 function Sidebar() {
   const { user } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
   const visibleItems = navigationItems.filter((item) => !item.roles || item.roles.includes(user.role));
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${collapsed ? ' is-collapsed' : ''}`}>
       <Link className="brand" to="/dashboard" aria-label="StockWise dashboard">
         <span className="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none">
@@ -83,6 +85,9 @@ function Sidebar() {
       </Link>
 
       <div className="sidebar-section-label">WORKSPACE</div>
+      <button className="sidebar-collapse" type="button" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+        {collapsed ? '›' : '‹'}
+      </button>
       <nav className="sidebar-nav" aria-label="Main navigation">
         {visibleItems.map((item) => (
           item.path ? (

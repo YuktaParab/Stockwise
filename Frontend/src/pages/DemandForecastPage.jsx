@@ -323,7 +323,7 @@ function DemandForecastPage() {
                           type="monotone"
                           dataKey="actualDemand"
                           name={demoMode ? 'Synthetic historical demand' : 'Actual fulfilled demand'}
-                          stroke="#176b50"
+                          stroke="#e879f9"
                           strokeWidth={2}
                           dot={false}
                           connectNulls={false}
@@ -332,7 +332,7 @@ function DemandForecastPage() {
                           type="monotone"
                           dataKey="predictedDemand"
                           name={demoMode ? 'Synthetic forecast' : 'Forecast'}
-                          stroke="#5278be"
+                          stroke="#a78bfa"
                           strokeWidth={2}
                           strokeDasharray="6 4"
                           dot={{ r: 3 }}

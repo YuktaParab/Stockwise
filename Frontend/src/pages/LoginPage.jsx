@@ -8,6 +8,7 @@ function LoginPage() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -19,6 +20,10 @@ function LoginPage() {
     } catch (requestError) {
       setError(
         requestError.response?.data?.detail ||
+          requestError.response?.data?.message ||
+          (requestError.response
+            ? `Sign-in failed (HTTP ${requestError.response.status}). Please try again.`
+            : 'Could not reach the StockWise API. Check that the backend is running and VITE_API_BASE_URL points to it.') ||
           'Unable to sign in right now. Please try again.',
       );
     } finally {
@@ -58,8 +63,9 @@ function LoginPage() {
 
         <label className="auth-field">
           <span>Password</span>
+          <div className="auth-password-wrap">
           <input
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             name="password"
             autoComplete="current-password"
             placeholder="Enter your password"
@@ -69,6 +75,10 @@ function LoginPage() {
             }
             required
           />
+            <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
         </label>
 
         <button className="auth-submit" type="submit" disabled={isSubmitting}>

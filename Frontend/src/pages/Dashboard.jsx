@@ -199,6 +199,9 @@ function Dashboard() {
   });
   const [inventoryHealth, setInventoryHealth] = useState(null);
   const [inventoryUnavailable, setInventoryUnavailable] = useState(false);
+  const [recentMovements, setRecentMovements] = useState([]);
+  const [recentMovementsLoading, setRecentMovementsLoading] = useState(user.role !== 'STAFF');
+  const [recentMovementsError, setRecentMovementsError] = useState('');
   const [staffMovements, setStaffMovements] = useState([]);
   const [staffMovementsLoading, setStaffMovementsLoading] = useState(user.role === 'STAFF');
   const [staffMovementsError, setStaffMovementsError] = useState('');
@@ -248,7 +251,24 @@ function Dashboard() {
 
   useEffect(() => {
     if (user.role !== 'STAFF') {
-      return undefined;
+      const controller = new AbortController();
+      setRecentMovementsLoading(true);
+      setRecentMovementsError('');
+      apiClient
+        .get('/api/inventory', { signal: controller.signal })
+        .then(({ data }) => setRecentMovements(data))
+        .catch((error) => {
+          if (!controller.signal.aborted) {
+            setRecentMovementsError(
+              error.response?.data?.detail || 'Recent inventory movements could not be loaded.',
+            );
+          }
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setRecentMovementsLoading(false);
+        });
+
+      return () => controller.abort();
     }
 
     const controller = new AbortController();
@@ -382,34 +402,42 @@ function Dashboard() {
             <article className="panel activity-panel">
               <div className="panel-heading">
                 <div>
-                  <h2>Recent activity</h2>
-                  <p>Keep up with what&apos;s happening in your workspace.</p>
+                  <h2>Recent stock movements</h2>
+                  <p>Latest inventory changes recorded in your workspace.</p>
                 </div>
                 <span className="panel-heading-icon" aria-hidden="true">
                   ↗
                 </span>
               </div>
-              <div className="empty-state">
-                <span className="empty-state-icon" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4" />
-                  </svg>
-                </span>
-                <strong>Activity feed coming soon</strong>
-                <span>
-                  Review recorded stock movements from the Inventory page.
-                </span>
-                <Link className="empty-state-link" to="/inventory">
-                  Open inventory history
-                </Link>
-              </div>
+              {recentMovementsError ? (
+                <div className="staff-panel-state staff-panel-state--error" role="alert">{recentMovementsError}</div>
+              ) : recentMovementsLoading ? (
+                <div className="staff-panel-state" role="status"><span className="loading-spinner" /> Loading recent movements…</div>
+              ) : recentMovements.length === 0 ? (
+                <div className="empty-state">
+                  <strong>No stock movements yet</strong>
+                  <span>Recorded inventory activity will appear here.</span>
+                  <Link className="empty-state-link" to="/inventory">Open inventory history</Link>
+                </div>
+              ) : (
+                <div className="inventory-table-wrap">
+                  <table className="inventory-table">
+                    <thead><tr><th scope="col">Date</th><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Quantity</th><th scope="col">Reason</th></tr></thead>
+                    <tbody>
+                      {recentMovements.slice(0, 5).map((movement) => (
+                        <tr key={movement.id}>
+                          <td>{formatDateDisplay(movement.createdAt, preferences.dateDisplayFormat, true)}</td>
+                          <td className="inventory-product-name">{movement.productName}</td>
+                          <td><span className={`movement-type movement-type--${movement.movementType.toLowerCase()}`}>{movement.movementType}</span></td>
+                          <td className="inventory-quantity">{movement.quantity}</td>
+                          <td>{movement.reason}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <div className="staff-panel-footer"><Link className="empty-state-link" to="/inventory">View inventory history</Link></div>
             </article>
 
             {preferences.showHealthDistribution && (
@@ -467,6 +495,41 @@ function Dashboard() {
               )}
             </article>
             )}
+
+            <article className="panel low-stock-alerts-panel">
+              <div className="panel-heading">
+                <div>
+                  <h2>Low-stock alerts</h2>
+                  <p>Products that need a stock-level review.</p>
+                </div>
+                <Link className="empty-state-link" to="/inventory">View inventory</Link>
+              </div>
+              {inventoryUnavailable ? (
+                <div className="staff-panel-state staff-panel-state--error" role="alert">Low-stock alerts could not be loaded.</div>
+              ) : !inventoryHealth ? (
+                <div className="staff-panel-state" role="status"><span className="loading-spinner" /> Checking stock levels…</div>
+              ) : (
+                <div className="low-stock-alert-list">
+                  {(inventoryHealth.products || [])
+                    .filter((product) => product.healthStatus !== 'HEALTHY')
+                    .slice(0, 5)
+                    .map((product) => (
+                      <div className="low-stock-alert-row" key={product.productId}>
+                        <span className={`low-stock-alert-icon low-stock-alert-icon--${product.healthStatus.toLowerCase()}`}>!</span>
+                        <span className="low-stock-alert-product"><strong>{product.productName}</strong><small>{product.sku}</small></span>
+                        <span className="low-stock-alert-quantity">{product.currentStock}<small> / min. {product.minimumStockLevel}</small></span>
+                        <span className={`health-badge health-badge--${product.healthStatus.toLowerCase()}`}>{product.healthStatus}</span>
+                      </div>
+                    ))}
+                  {inventoryHealth.products?.length === 0 && (
+                    <div className="staff-panel-state">No products are available to check yet.</div>
+                  )}
+                  {inventoryHealth.products?.length > 0 && inventoryHealth.products.every((product) => product.healthStatus === 'HEALTHY') && (
+                    <div className="staff-panel-state">All tracked products are within healthy stock levels.</div>
+                  )}
+                </div>
+              )}
+            </article>
           </section>
           )}
 

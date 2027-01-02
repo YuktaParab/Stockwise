@@ -8,6 +8,8 @@ function RegisterPage() {
   const [form, setForm] = useState({ fullName: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -15,6 +17,11 @@ function RegisterPage() {
     setIsSubmitting(true);
 
     try {
+      if (form.password !== confirmPassword) {
+        setError('Passwords do not match.');
+        setIsSubmitting(false);
+        return;
+      }
       await register(form);
     } catch (requestError) {
       const fieldErrors = requestError.response?.data?.errors;
@@ -77,8 +84,9 @@ function RegisterPage() {
 
         <label className="auth-field">
           <span>Password</span>
+          <div className="auth-password-wrap">
           <input
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             name="new-password"
             autoComplete="new-password"
             placeholder="At least 12 characters"
@@ -90,7 +98,15 @@ function RegisterPage() {
             maxLength={72}
             required
           />
+            <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
           <small>Use 12–72 characters. Your password is stored as a BCrypt hash.</small>
+        </label>
+        <label className="auth-field">
+          <span>Confirm password</span>
+          <input type={showPassword ? 'text' : 'password'} name="confirmPassword" autoComplete="new-password" placeholder="Repeat your password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} minLength={12} required />
         </label>
 
         <button className="auth-submit" type="submit" disabled={isSubmitting}>
